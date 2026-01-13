@@ -46,6 +46,7 @@
           <ServiceCard 
             v-for="(service, index) in services" 
             :key="index"
+            :id="service.id"
             :title="service.title"
             :description="service.description"
             :icon="service.icon"
@@ -128,50 +129,10 @@
 <script setup>
 import ServiceCard from '../components/ServiceCard.vue'
 import ProjectCard from '../components/ProjectCard.vue'
-import { 
-  HomeIcon, 
-  BuildingOffice2Icon, 
-  WrenchScrewdriverIcon, 
-  PaintBrushIcon, 
-  ClipboardDocumentCheckIcon 
-} from '@heroicons/vue/24/outline'
-
-const services = [
-  {
-    title: 'Architecture',
-    description: 'Conception de plans innovants alliant esthétique et fonctionnalité pour des espaces de vie uniques.',
-    icon: HomeIcon
-  },
-  {
-    title: 'Construction',
-    description: 'Gestion complète de chantiers avec une exigence de qualité supérieure et respect des délais.',
-    icon: BuildingOffice2Icon
-  },
-  {
-    title: 'Réhabilitation',
-    description: 'Rénovation de bâtiments anciens pour préserver leur âme tout en intégrant le confort moderne.',
-    icon: WrenchScrewdriverIcon
-  },
-  {
-    title: 'Décoration d\'Intérieur',
-    description: 'Création d\'ambiances raffinées et sélection de matériaux nobles pour sublimer vos espaces.',
-    icon: PaintBrushIcon
-  },
-  {
-    title: 'Expertise Structurelle',
-    description: 'Audit technique complet et diagnostics de structures pour garantir sécurité et pérennité.',
-    icon: ClipboardDocumentCheckIcon
-  },
-  {
-    title: 'Design Paysager',
-    description: 'Amenagement d\'extérieurs harmonieux en symbiose avec l\'architecture du bâtiment.',
-    icon: HomeIcon // Reusing icon for simplification
-  }
-]
+import { services } from '../data/services'
+import { projects as featuredProjects } from '../data/projects'
 
 const certifications = ['ORDRE DES ARCHITECTES', 'QUALIBAT', 'ISO 9001', 'HQE']
-
-import { projects as featuredProjects } from '../data/projects'
 
 const team = [
   {
